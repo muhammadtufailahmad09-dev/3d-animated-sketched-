@@ -1,0 +1,16 @@
+{
+  "appId": "com.animatrix3d.studio",
+  "appName": "ANIMATRIX 3D",
+  "webDir": "dist",
+  "backgroundColor": "#0d1015",
+  "android": {
+    "backgroundColor": "#0d1015",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "backgroundColor": "#0d1015",
+      "showSpinner": false
+    }
+  }
+}

@@ -1,0 +1,887 @@
+MASTER DEVELOPMENT PROMPT
+
+ANIMATRIX 3D — ANDROID-FIRST AI ANIMATION STUDIO
+
+1. PROJECT VISION
+
+Act as a principal Android engineer, 3D graphics architect, animation
+engine developer, AI agent engineer, mobile optimization specialist, and
+professional UI/UX designer.
+
+Build a complete Android application called ANIMATRIX 3D.
+
+The application is an advanced AI-assisted 3D animation production
+studio featuring:
+
+-   A detailed, interactive, stylized 3D animated city.
+-   Multiple customizable 3D characters.
+-   Full-body skeletal animation.
+-   Advanced facial animation and expressions.
+-   Frame-by-frame animation editing.
+-   Professional multi-track timeline.
+-   200+ built-in movement presets.
+-   100+ facial expression presets.
+-   Manual character and object creation.
+-   Advanced rigging and inverse kinematics.
+-   Motion capture and animation retargeting.
+-   Audio and automatic lip synchronization.
+-   Cinematic camera and lighting systems.
+-   AI cinematic director.
+-   External AI API integration.
+-   Autonomous script-to-animation agent.
+-   Real-time animation preview.
+-   MP4 video rendering and export.
+
+MOST IMPORTANT TECHNICAL REQUIREMENT
+
+This application MUST be designed specifically for Android phones.
+
+It must consume as little GPU, RAM, battery, CPU, and storage as
+reasonably possible while maintaining the highest achievable visual and
+animation quality.
+
+Do not design a desktop application and simply shrink its interface to
+mobile dimensions.
+
+Build a mobile-native experience with a lightweight rendering engine and
+modular architecture.
+
+------------------------------------------------------------------------
+
+2. ANDROID TECHNOLOGY STACK
+
+Choose technologies based on mobile performance, stability, and
+maintainability.
+
+Recommended architecture:
+
+Application
+
+-   Kotlin.
+-   Android Jetpack Compose.
+-   Native Android components where required.
+
+3D Rendering
+
+-   Google Filament or an equivalent lightweight mobile rendering
+    engine.
+-   OpenGL ES 3.0+ baseline where supported.
+-   Vulkan as an optional optimized rendering backend.
+-   GPU instancing.
+-   Efficient skeletal animation.
+-   Morph targets for facial animation.
+
+Animation Engine
+
+-   Custom lightweight keyframe engine.
+-   Animation blending.
+-   Skeleton-based animation.
+-   Morph target animation.
+-   Inverse kinematics.
+-   Motion retargeting.
+
+Backend
+
+-   Lightweight Python or Node.js backend where necessary.
+-   Secure AI API gateway.
+-   Optional cloud rendering service.
+
+Video Encoding
+
+-   Android MediaCodec.
+-   Hardware-accelerated video encoding.
+-   FFmpeg integration only where required.
+
+Avoid unnecessarily large frameworks and libraries. Select the smallest
+reliable dependency set.
+
+------------------------------------------------------------------------
+
+3. STRICT MOBILE RESOURCE OPTIMIZATION
+
+This requirement applies to the entire application, not just the 3D
+viewport.
+
+GPU Optimization
+
+Implement: - Adaptive rendering resolution. - Dynamic level of detail. -
+Frustum culling. - Occlusion culling where beneficial. - GPU
+instancing. - Texture compression. - Baked lighting. - Optimized
+shadows. - Efficient material management. - Reduced draw calls. - Object
+pooling. - Efficient animation evaluation. - Selective update loops. -
+Simplified distant geometry.
+
+Use high-quality graphics only when device performance allows.
+
+Adaptive Graphics Modes
+
+Provide five graphics profiles: 1. Ultra Low. 2. Low. 3. Balanced. 4.
+High. 5. Custom.
+
+Users must be able to control: - Viewport resolution. - Texture
+quality. - Shadow quality. - Anti-aliasing. - Draw distance. - Ambient
+effects. - Lighting quality. - Reflection quality. - Particle density. -
+Maximum FPS.
+
+The application must automatically recommend a suitable graphics profile
+based on device capabilities.
+
+FPS Management
+
+Support configurable viewport rendering: - 15 FPS. - 24 FPS. - 30 FPS. -
+45 FPS. - 60 FPS.
+
+Separate preview FPS from final animation FPS.
+
+For example, a user may edit at 24 FPS with low-quality viewport
+rendering and export at 60 FPS in high quality.
+
+Do not continuously render when the scene is inactive or the application
+is in the background.
+
+RAM Management
+
+Implement: - Lazy asset loading. - Asset unloading. - Memory pooling. -
+Texture reuse. - Scene caching. - Background asset cleanup. - Memory
+monitoring. - Automatic quality reduction under memory pressure.
+
+Prevent memory leaks and application crashes.
+
+Battery and Thermal Optimization
+
+Implement: - Thermal-aware graphics reduction. - Adaptive FPS. -
+Background processing limits. - Pause rendering when inactive. -
+Efficient animation calculations. - Optional battery-saving mode.
+
+Do not perform continuous unnecessary GPU calculations.
+
+------------------------------------------------------------------------
+
+4. STORAGE OPTIMIZATION
+
+The application must remain lightweight.
+
+Asset Management
+
+Use: - GLB/GLTF models. - Draco or Meshopt geometry compression. -
+KTX2/Basis Universal textures. - Compressed animation data. - Shared
+materials. - Reusable assets. - Instanced environment objects.
+
+Modular Asset Library
+
+Do not package every city, character, object, animation, and texture
+into the initial APK.
+
+Instead: - Include a compact starter city. - Include a small starter
+character collection. - Include essential animation presets. - Allow
+additional content to be downloaded individually. - Allow optional asset
+packs. - Allow unused downloaded assets to be deleted. - Reuse shared
+assets across scenes.
+
+Storage Manager
+
+Create a dedicated storage panel showing: - Application storage. -
+Project storage. - Downloaded assets. - Character library size. -
+Animation library size. - Cache size. - Rendered video size.
+
+Include: - Clear cache. - Remove unused assets. - Download asset pack. -
+Delete asset pack. - Export project. - Backup project. - Restore
+project.
+
+Never delete user projects automatically.
+
+Project Format
+
+Use a compact structured project format.
+
+Store references to reusable assets rather than duplicating model and
+texture files in every project.
+
+Preserve complete animation data, keyframes, character settings, scene
+hierarchy, audio, and camera configuration.
+
+------------------------------------------------------------------------
+
+5. 3D CITY ENGINE
+
+Create a beautiful, detailed, stylized animated city.
+
+The city must feel like a premium animated film environment while being
+optimized for mobile hardware.
+
+Include: - Buildings. - Roads. - Shops. - Restaurants. - Parks. -
+Trees. - Vehicles. - Traffic. - Streetlights. - Sidewalks. - Houses. -
+Interior environments. - Environmental objects.
+
+City Controls
+
+Users can: - Move the camera. - Rotate the camera. - Zoom. - Select
+locations. - Add buildings. - Add objects. - Remove objects. - Change
+materials. - Change lighting. - Create custom locations.
+
+Mobile Optimization
+
+Use modular city blocks.
+
+Only load the visible or required portions of the environment.
+
+Provide three environment quality levels: - Compact. - Standard. -
+Detailed.
+
+Support baked lighting and efficient shadow alternatives.
+
+------------------------------------------------------------------------
+
+6. CHARACTER CREATION SYSTEM
+
+Include a modular library of original 3D characters.
+
+Users can: - Add characters. - Delete characters. - Duplicate
+characters. - Customize faces. - Change hairstyles. - Change clothes. -
+Change body proportions. - Add accessories. - Change materials. - Import
+compatible 3D characters.
+
+Support humanoid skeletal rigs and compatible GLB/GLTF assets.
+
+Character Optimization
+
+Provide: - Low-poly versions. - Medium-detail versions. - High-detail
+versions.
+
+Use LOD switching based on camera distance and device performance.
+
+Reuse shared materials and textures.
+
+------------------------------------------------------------------------
+
+7. ADVANCED TIMELINE AND FRAME EDITOR
+
+Build a professional frame-accurate animation editor optimized for touch
+screens.
+
+Timeline Features
+
+-   Frame ruler.
+-   Playhead.
+-   FPS selector.
+-   Frame navigation.
+-   Previous frame.
+-   Next frame.
+-   Play.
+-   Pause.
+-   Stop.
+-   Loop.
+-   Timeline zoom.
+-   Horizontal scrolling.
+-   Keyframe creation.
+-   Keyframe deletion.
+-   Keyframe duplication.
+-   Copy and paste.
+-   Undo and redo.
+
+FPS Support
+
+12, 24, 25, 30, 48, 50, and 60 FPS.
+
+Frame-by-Frame Editing
+
+At every frame, users must be able to modify: - Character position. -
+Rotation. - Scale. - Body posture. - Individual limbs. - Fingers. -
+Head. - Eyes. - Eyebrows. - Mouth. - Facial expression. - Camera. -
+Object positions.
+
+The viewport must update to show the exact state of the selected frame.
+
+Animation Tracks
+
+Support separate tracks for: - Position. - Rotation. - Scale. - Body. -
+Arms. - Hands. - Fingers. - Legs. - Head. - Eyes. - Facial
+expressions. - Mouth and lip sync. - Camera. - Objects. - Audio. -
+Environmental effects.
+
+Allow multiple simultaneous animation tracks.
+
+Use non-destructive layered animation.
+
+------------------------------------------------------------------------
+
+8. BUILT-IN MOTION LIBRARY — 200+ ANIMATIONS
+
+Include at least 200 real, usable movement presets.
+
+Categories: - Walking. - Running. - Jumping. - Dancing. - Sitting. -
+Standing. - Falling. - Turning. - Stretching. - Waving. - Pointing. -
+Clapping. - Handshaking. - Hugging. - Fighting. - Playing. - Talking. -
+Laughing. - Crying. - Greeting. - Picking up objects. - Throwing
+objects. - Opening doors. - Closing doors. - Climbing stairs. - Vehicle
+interactions. - Social interactions.
+
+Each preset must support: - Preview. - Duration. - Speed. - Intensity. -
+Loop. - Blending. - Starting pose. - Ending pose. - Apply to
+character. - Timeline placement.
+
+Users can drag or tap a preset to apply it.
+
+Mobile Asset Strategy
+
+Keep the initial animation library compact.
+
+Download additional animation packs on demand.
+
+Animations must use compressed data and reusable rig structures.
+
+The target of 200+ animations must represent actual usable animation
+sequences, not 200 placeholder buttons.
+
+------------------------------------------------------------------------
+
+9. FACIAL ANIMATION — 100+ EXPRESSIONS
+
+Include at least 100 usable expressions.
+
+Categories: - Happy. - Sad. - Angry. - Surprised. - Confused. -
+Curious. - Fearful. - Nervous. - Embarrassed. - Sleepy. - Bored. -
+Confident. - Laughing. - Crying. - Thinking. - Suspicious.
+
+Manual Controls
+
+-   Left eyebrow.
+-   Right eyebrow.
+-   Eye movement.
+-   Eye blinking.
+-   Eyelid position.
+-   Pupil direction.
+-   Jaw opening.
+-   Mouth width.
+-   Upper lip.
+-   Lower lip.
+-   Smile intensity.
+-   Frown intensity.
+-   Cheek movement.
+
+Support independent facial keyframes and expression blending.
+
+Use optimized morph targets and facial bones.
+
+------------------------------------------------------------------------
+
+10. ADVANCED IK AND RIGGING
+
+Implement inverse kinematics.
+
+Users should be able to: - Select individual bones. - Move hands. - Move
+feet. - Adjust elbows. - Adjust knees. - Rotate the head. - Adjust spine
+posture. - Control fingers. - Change body posture.
+
+Implement IK constraints so that moving one limb can automatically
+adjust connected joints.
+
+Provide: - FK mode. - IK mode. - Bone selection. - Joint constraints. -
+Pose editing. - Pose saving. - Pose presets. - Rig visualization.
+
+------------------------------------------------------------------------
+
+11. MOTION RETARGETING
+
+Allow users to apply animation from one compatible character rig to
+another.
+
+Implement: - Skeleton mapping. - Bone mapping. - Retargeting. -
+Proportion correction. - Root motion adjustment. - Animation preview. -
+Retargeting presets.
+
+Allow users to import supported motion-capture animation data.
+
+Use lightweight local retargeting where possible.
+
+------------------------------------------------------------------------
+
+12. AUDIO AND AUTOMATIC LIP-SYNC
+
+Support: - Audio import. - Dialogue. - Music. - Sound effects. - Audio
+timeline. - Volume control. - Trimming. - Audio synchronization.
+
+Implement automatic lip-sync using phoneme or viseme-based animation.
+
+Users must be able to manually correct lip-sync.
+
+Where external AI services are used, allow API configuration.
+
+Do not require continuous cloud access for manual facial animation.
+
+------------------------------------------------------------------------
+
+13. CINEMATIC CAMERA AND LIGHTING
+
+Include: - Free camera. - Follow camera. - Tracking camera. - Orbit
+camera. - Static camera. - Multiple camera shots. - Focal length. -
+Field of view. - Camera position. - Rotation. - Camera keyframes. -
+Camera transitions. - Depth of field. - Camera shake.
+
+Lighting: - Directional lighting. - Ambient lighting. - Point lights. -
+Spotlights. - Baked lighting. - Day/night controls.
+
+Use mobile-optimized lighting by default.
+
+------------------------------------------------------------------------
+
+14. AI CINEMATIC DIRECTOR
+
+Implement an AI director capable of understanding the entire screenplay.
+
+The AI should: - Understand story structure. - Divide scripts into
+scenes. - Create a shot list. - Select characters. - Select locations. -
+Plan character movements. - Select facial expressions. - Choose camera
+angles. - Plan lighting. - Create transitions. - Manage scene
+continuity.
+
+It should produce editable animation data rather than only a rendered
+video.
+
+Users must be able to inspect and edit all AI-generated work.
+
+------------------------------------------------------------------------
+
+15. AUTONOMOUS AI AGENT
+
+Create an AI connection panel.
+
+API Settings
+
+-   Provider.
+-   Endpoint.
+-   Model.
+-   API key.
+-   Connection test.
+-   Model selection.
+-   Usage information.
+-   Request logs.
+-   Error handling.
+
+Support compatible external AI APIs.
+
+Use secure backend proxies when possible. Protect credentials using
+Android Keystore-backed encryption where local storage is necessary.
+
+Never expose API keys in application source code or project exports.
+
+Full Application Access
+
+The AI agent must have structured access to: - Scene hierarchy. -
+Characters. - Objects. - Animation library. - Facial expressions. -
+Timeline. - Keyframes. - Camera. - Audio. - Rendering. - Project
+management.
+
+AI Capabilities
+
+The agent can: - Create scenes. - Add characters. - Add objects. - Edit
+characters. - Move the timeline. - Change frames. - Create keyframes. -
+Apply animations. - Modify facial expressions. - Control individual
+bones. - Adjust IK. - Retarget animation. - Edit camera movements. - Add
+dialogue. - Create lip sync. - Preview animations. - Correct errors. -
+Render videos. - Export projects.
+
+The agent must control the underlying application systems through
+structured APIs.
+
+Do not rely exclusively on Android screen tapping, simulated mouse
+movements, or accessibility automation.
+
+Script-to-Animation Workflow
+
+User submits a script.
+
+AI performs: 1. Script analysis. 2. Character identification. 3. Scene
+creation. 4. Location selection. 5. Shot planning. 6. Character
+placement. 7. Body animation. 8. Facial animation. 9. IK adjustments.
+10. Camera animation. 11. Dialogue synchronization. 12. Lighting. 13.
+Timeline construction. 14. Preview. 15. Validation. 16. Correction. 17.
+Final rendering.
+
+Example Frame Commands
+
+At frame 40: Move Character A toward the tree.
+
+At frame 55: Rotate the character’s head toward the cat.
+
+At frame 60: Raise the eyebrows and open the eyes.
+
+At frame 65: Apply a surprised facial expression.
+
+At frame 80: Raise the right arm.
+
+At frame 100: Synchronize mouth movements with dialogue.
+
+All actions must modify the real project state.
+
+Agent Modes
+
+-   Suggestion Mode.
+-   Approval Mode.
+-   Semi-Autonomous Mode.
+-   Full Automation Mode.
+
+Include: - Pause. - Resume. - Stop. - Undo AI changes. - Execution
+logs. - Task history. - Error recovery.
+
+------------------------------------------------------------------------
+
+16. AI RESOURCE MANAGEMENT
+
+The application must not continuously consume phone resources simply
+because an AI agent is connected.
+
+Implement: - On-demand AI requests. - Background task management. -
+Cloud-based script analysis. - Local deterministic animation
+operations. - Cached AI responses where appropriate. - Configurable API
+usage. - Request cancellation. - Retry limits.
+
+Use cloud AI for complex reasoning and local application APIs for
+deterministic editing.
+
+The AI must not need to upload the complete 3D project for every small
+edit.
+
+Transmit only relevant scene and timeline information.
+
+------------------------------------------------------------------------
+
+17. PLAYBACK AND PREVIEW
+
+Include: - Play. - Pause. - Stop. - Previous frame. - Next frame. -
+Loop. - Restart. - Playback speed. - Frame stepping.
+
+Provide preview quality settings independent of export quality.
+
+The user must be able to preview all characters and animation tracks
+together.
+
+------------------------------------------------------------------------
+
+18. ANDROID VIDEO EXPORT
+
+Implement real video rendering.
+
+Formats
+
+-   MP4.
+-   WebM where supported.
+-   PNG sequence.
+-   JPEG sequence.
+
+Resolution
+
+-   480p.
+-   720p.
+-   1080p.
+-   1440p.
+-   4K where supported by the selected rendering backend.
+
+Frame Rates
+
+-   12 FPS.
+-   24 FPS.
+-   25 FPS.
+-   30 FPS.
+-   48 FPS.
+-   50 FPS.
+-   60 FPS.
+
+Aspect Ratios
+
+-   16:9.
+-   9:16.
+-   1:1.
+-   4:3.
+-   Custom.
+
+Quality Settings
+
+-   Draft.
+-   Standard.
+-   High.
+-   Ultra.
+
+Include: - Bitrate. - Codec. - Compression. - Anti-aliasing. -
+Shadows. - Texture quality. - Motion blur. - Audio synchronization.
+
+Rendering Modes
+
+Local Rendering
+
+Use Android GPU rendering and hardware video encoding where practical.
+
+Cloud Rendering
+
+Allow optional remote rendering for demanding scenes, high resolutions,
+and complex lighting.
+
+Cloud rendering must be optional, not mandatory for basic animation.
+
+Export Reliability
+
+-   Progress bar.
+-   Remaining-time estimate.
+-   Pause where supported.
+-   Cancel.
+-   Error recovery.
+-   Temporary-file management.
+-   Storage-space check.
+-   Export history.
+
+The exported file must contain the actual animation, not a recording of
+the editor UI.
+
+------------------------------------------------------------------------
+
+19. PROFESSIONAL AND MOBILE-FRIENDLY INTERFACE
+
+Design a professional mobile animation studio.
+
+Portrait Mode
+
+Use a touch-optimized interface with: - Main viewport. - Compact top
+toolbar. - Bottom animation controls. - Expandable timeline. - Slide-out
+asset panels. - Contextual editing controls.
+
+Landscape Mode
+
+Use a more advanced layout: - Left scene hierarchy. - Center 3D
+viewport. - Right properties panel. - Bottom expanded timeline. -
+Floating AI assistant panel.
+
+Touch Interaction
+
+Support: - One-finger selection. - Two-finger camera orbit. - Pinch
+zoom. - Touch-based object movement. - Axis handles. - Long-press
+context menus. - Drag-and-drop where practical.
+
+Adaptive Interface
+
+Support: - Small phones. - Large phones. - Tablets. - Foldable displays.
+
+All important controls must remain accessible without requiring a
+desktop mouse.
+
+------------------------------------------------------------------------
+
+20. PROJECT MANAGEMENT
+
+Include: - New project. - Save. - Save as. - Open. - Autosave. - Undo. -
+Redo. - Scene management. - Asset management. - Project recovery. -
+Version history. - Project backup. - Project export. - Project import.
+
+Use a compact project format.
+
+Ensure that reopening a project restores its complete animation state.
+
+------------------------------------------------------------------------
+
+21. OFFLINE AND ONLINE OPERATION
+
+The application must support both.
+
+Offline Features
+
+-   Manual 3D editing.
+-   Character manipulation.
+-   Timeline editing.
+-   Keyframes.
+-   Built-in downloaded animation presets.
+-   Facial controls.
+-   Scene creation.
+-   Basic playback.
+-   Project saving.
+-   Local rendering where supported.
+
+Online Features
+
+-   AI script analysis.
+-   AI cinematic direction.
+-   Additional asset downloads.
+-   Additional animation libraries.
+-   Cloud rendering.
+-   External model APIs.
+-   Optional project synchronization.
+
+Never make an internet connection mandatory for ordinary manual editing.
+
+------------------------------------------------------------------------
+
+22. DEVICE COMPATIBILITY AND PERFORMANCE TESTING
+
+Build a device capability detection system.
+
+Measure or estimate: - Available RAM. - GPU capabilities. - Graphics API
+support. - CPU capabilities. - Storage availability. - Thermal state.
+
+Automatically choose suitable settings.
+
+Test on: - Low-end Android phones. - Mid-range Android phones. -
+High-end Android phones. - Android tablets.
+
+Do not assume every device can run 4K rendering or complex scenes.
+
+Create graceful fallbacks when hardware limitations are encountered.
+
+Performance Targets
+
+Treat these as engineering targets to validate on actual devices, not
+guaranteed specifications:
+
+-   Responsive interface.
+-   Smooth editing on supported mid-range hardware.
+-   Low idle GPU usage.
+-   No unnecessary background rendering.
+-   Stable playback at selected preview quality.
+-   Controlled memory consumption.
+-   Compact installation package.
+-   Modular asset downloads.
+-   No avoidable thermal throttling.
+
+------------------------------------------------------------------------
+
+23. SECURITY AND RELIABILITY
+
+Implement: - Secure API credential storage. - Permission-controlled AI
+operations. - Project backup. - Crash recovery. - Autosave. - Error
+reporting. - Resource monitoring. - Safe import validation. - File
+access controls.
+
+The AI agent must only access application resources explicitly
+authorized by the user.
+
+It must not receive unrestricted access to Android files, other apps,
+messages, or personal information.
+
+------------------------------------------------------------------------
+
+24. DEVELOPMENT AND IMPLEMENTATION PRIORITIES
+
+Develop a real working application, not a visual mockup.
+
+Phase 1 — Android Foundation
+
+-   Native Android application.
+-   3D rendering viewport.
+-   Starter city.
+-   One working character.
+-   Touch controls.
+-   Basic scene hierarchy.
+
+Phase 2 — Animation Engine
+
+-   FPS controls.
+-   Timeline.
+-   Keyframes.
+-   Character transforms.
+-   Playback.
+-   Animation tracks.
+
+Phase 3 — Animation Library
+
+-   200+ movements.
+-   100+ facial expressions.
+-   Rigging.
+-   IK.
+-   Motion retargeting.
+-   Animation blending.
+
+Phase 4 — Advanced Animation
+
+-   Facial editor.
+-   Lip-sync.
+-   Audio.
+-   Cinematic camera.
+-   Lighting.
+-   Multi-character animation.
+
+Phase 5 — AI Agent
+
+-   API integration.
+-   Scene APIs.
+-   Timeline APIs.
+-   Structured tool calling.
+-   Script analysis.
+-   Autonomous animation.
+-   AI director.
+-   Execution history.
+
+Phase 6 — Rendering and Optimization
+
+-   Local video export.
+-   Cloud rendering.
+-   Performance profiling.
+-   Storage optimization.
+-   Battery optimization.
+-   Device compatibility testing.
+
+These phases are implementation priorities, not permission to omit
+features from the final architecture.
+
+------------------------------------------------------------------------
+
+25. FINAL DELIVERABLES
+
+Provide:
+
+1.  Complete Android Studio project.
+2.  Kotlin source code.
+3.  Complete 3D rendering system.
+4.  Optimized city environment.
+5.  Character library.
+6.  Character customization.
+7.  Frame-accurate animation engine.
+8.  200+ actual movement presets.
+9.  100+ actual facial expressions.
+10. IK and rigging system.
+11. Motion retargeting.
+12. Audio and lip-sync.
+13. Cinematic camera.
+14. AI cinematic director.
+15. External API integration.
+16. Autonomous AI agent.
+17. Actual video export.
+18. Local and cloud rendering options.
+19. Project save/load.
+20. Asset manager.
+21. Performance settings.
+22. Installation-ready Android APK.
+23. Complete source code.
+24. Installation and configuration documentation.
+25. Testing documentation.
+
+------------------------------------------------------------------------
+
+FINAL NON-NEGOTIABLE REQUIREMENTS
+
+ANIMATRIX 3D must be:
+
+-   Android-first.
+-   GPU-efficient.
+-   RAM-efficient.
+-   Storage-efficient.
+-   Battery-conscious.
+-   Touch-optimized.
+-   Modular.
+-   Capable of offline manual editing.
+-   Capable of online AI automation.
+-   Capable of actual video rendering.
+-   Capable of frame-level manual control.
+-   Capable of autonomous AI animation editing.
+
+Never sacrifice essential animation functionality merely to make the
+application look lightweight.
+
+Instead, use optimized assets, modular downloads, adaptive rendering,
+efficient algorithms, and optional cloud processing.
+
+Do not create fake buttons, placeholder functionality, simulated
+animation presets, or nonfunctional API integrations.
+
+Build and test the underlying systems.
+
+FINAL OBJECTIVE: Create a complete, lightweight Android-based 3D
+animation studio that combines the capabilities of a professional
+animation editor, an interactive animated city, and an autonomous AI
+film-production assistant.

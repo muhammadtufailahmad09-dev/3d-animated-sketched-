@@ -1,0 +1,6 @@
+{
+  "name": "ANIMATRIX 3D",
+  "description": "Mobile-first AI 3D animation studio with stylized city, customizable rigged characters, 200+ motion presets, 100+ facial expressions, IK/FK rigging, multi-track timeline, lip-sync audio, video export, and AI cinematic director.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
